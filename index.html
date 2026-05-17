@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#2D4A3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Minha Vida">
+<title>Minha Vida</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #111211;
+  --surface: #1A1C1A;
+  --text: #E8EAE8;
+  --muted: #7A8A7A;
+  --accent: #5AAF8A;
+  --accent-light: #1E2E26;
+  --accent-mid: #2A3D33;
+  --border: #2A2E2A;
+  --danger: #E05555;
+  --radius: 12px;
+  --nav-h: 64px;
+  --sidebar-w: 220px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+  flex-shrink: 0;
+  height: 100vh;
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 10;
+}
+
+.sidebar-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--accent);
+  padding: 0 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.sidebar-logo span { font-style: italic; }
+
+.nav-section {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.75rem 1.25rem 0.35rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.6rem 1.25rem;
+  font-size: 13.5px;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.15s, color 0.15s;
+  font-weight: 400;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-item:hover { background: var(--bg); color: var(--text); }
+.nav-item.active { background: var(--accent-light); color: var(--accent); font-weight: 500; }
+.nav-icon { font-size: 16px; width: 20px; text-align: center; }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1rem 1.25rem 0;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.notion-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--accent-light);
+  margin-top: 6px;
+  transition: background 0.15s;
+}
+.notion-link:hover { background: var(--accent-mid); }
+
+/* MAIN */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  overflow-y: auto;
+  height: 100vh;
+  padding: 2rem 2.5rem;
+}
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+/* PAGE HEADER */
+.page-header {
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.page-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  color: var(--text);
+  line-height: 1;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+  font-weight: 300;
+}
+
+/* HOME */
+.home-date {
+  font-family: 'DM Serif Display', serif;
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.home-greeting {
+  font-family: 'DM Serif Display', serif;
+  font-size: 38px;
+  color: var(--text);
+  margin-bottom: 2rem;
+  line-height: 1.15;
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.home-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.home-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); transform: translateY(-2px); }
+
+.home-card-icon { font-size: 24px; margin-bottom: 0.75rem; }
+.home-card-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.home-card-count { font-size: 12px; color: var(--muted); font-weight: 300; }
+
+/* CARDS GERAIS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  margin-bottom: 0.75rem;
+}
+
+/* RECEITAS */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.recipe-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.recipe-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); transform: translateY(-2px); }
+
+.recipe-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.recipe-macros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.macro-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.recipe-portion {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* TREINO */
+.treino-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.treino-tab {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--muted);
+  transition: all 0.15s;
+}
+
+.treino-tab.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.exercise-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.exercise-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+
+.exercise-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.exercise-table tr:last-child td { border-bottom: none; }
+.exercise-table tr:hover td { background: var(--bg); }
+
+.badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.badge.maquina { background: #EEF2FF; color: #3730A3; }
+.badge.livre { background: #FEF3C7; color: #92400E; }
+
+.kcal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+/* CALENDÁRIO */
+.cal-grid-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.cal-weekday {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 4px;
+  font-weight: 500;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day {
+  min-height: 70px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+
+.cal-day:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.cal-day.empty { background: none; border-color: transparent; cursor: default; }
+.cal-day.today { border-color: var(--accent); }
+
+.cal-day-num {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.cal-day.today .cal-day-num { color: var(--accent); font-weight: 600; }
+
+.cal-events { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; }
+
+.cal-event {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-event.treino { background: #EEEDFE; color: #3C3489; }
+.cal-event.cardio { background: #EAF3DE; color: #27500A; }
+.cal-event.tarefa { background: #FAEEDA; color: #633806; }
+.cal-event.outro { background: var(--accent-light); color: var(--accent); }
+
+/* LISTAS */
+.list-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.list-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+
+.list-input:focus { border-color: var(--accent); }
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity 0.15s;
+}
+
+.btn:hover { opacity: 0.85; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-sm { padding: 4px 10px; font-size: 11px; }
+.btn-danger { background: #FEE2E2; color: var(--danger); }
+
+.list-items { display: flex; flex-direction: column; gap: 4px; }
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: opacity 0.2s;
+}
+
+.list-item.done { opacity: 0.45; }
+.list-item.done .list-item-text { text-decoration: line-through; }
+
+.list-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  background: var(--surface);
+}
+
+.list-checkbox.checked { background: var(--accent); border-color: var(--accent); color: #fff; font-size: 10px; }
+
+.list-item-text { flex: 1; font-size: 13px; }
+
+.del-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--border);
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+  transition: color 0.15s;
+}
+
+.del-btn:hover { color: var(--danger); }
+
+/* MODAL */
+.modal-bg {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.25);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  width: 340px;
+  max-width: 95vw;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+}
+
+.modal h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  margin-bottom: 1rem;
+}
+
+.modal input, .modal select {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+
+.modal input:focus, .modal select:focus { border-color: var(--accent); }
+
+.modal-btns { display: flex; gap: 8px; margin-top: 1rem; }
+.modal-btns button { flex: 1; }
+
+.modal-event-list { margin-bottom: 1rem; display: flex; flex-direction: column; gap: 4px; }
+.modal-event-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 8px;
+  background: var(--bg);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* RECIPE DETAIL */
+.recipe-detail { display: none; }
+.recipe-detail.active { display: block; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--muted); cursor: pointer;
+  background: none; border: none; font-family: 'DM Sans', sans-serif;
+  margin-bottom: 1.5rem; padding: 0;
+}
+.back-btn:hover { color: var(--text); }
+
+.ingredient-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 0.5rem; }
+.ingredient-list li {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.ingredient-list li:last-child { border-bottom: none; }
+.ingredient-list li::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+}
+
+.section-label {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+  margin: 1rem 0 0.5rem;
+}
+
+.macro-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 0.75rem;
+}
+
+.macro-box {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.macro-box .val { font-size: 16px; font-weight: 500; color: var(--accent); }
+.macro-box .lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+/* TAREFAS */
+.tarefas-tabs {
+  display: flex; gap: 6px; margin-bottom: 1.25rem;
+}
+
+.tarefas-tab {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--muted);
+  transition: all 0.15s;
+}
+
+.tarefas-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* MOBILE */
+.mobile-nav {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 8px 0 env(safe-area-inset-bottom, 8px);
+  z-index: 20;
+  justify-content: space-around;
+}
+
+.mobile-nav-item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px; cursor: pointer; padding: 4px 12px;
+  font-size: 10px; color: var(--muted);
+  border: none; background: none; font-family: 'DM Sans', sans-serif;
+}
+
+.mobile-nav-item.active { color: var(--accent); }
+.mobile-nav-icon { font-size: 20px; }
+
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 1rem 1rem 80px; }
+  .mobile-nav { display: flex; }
+  .home-greeting { font-size: 28px; }
+  .page-title { font-size: 24px; }
+  .macro-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">Minha <span>Vida</span></div>
+
+  <div class="nav-section">Principal</div>
+  <button class="nav-item active" onclick="goTo('home')">
+    <span class="nav-icon">🏠</span> Início
+  </button>
+  <button class="nav-item" onclick="goTo('calendario')">
+    <span class="nav-icon">📅</span> Calendário
+  </button>
+  <button class="nav-item" onclick="goTo('tarefas')">
+    <span class="nav-icon">✅</span> Tarefas
+  </button>
+
+  <div class="nav-section">Saúde</div>
+  <button class="nav-item" onclick="goTo('receitas')">
+    <span class="nav-icon">🥗</span> Receitas
+  </button>
+  <button class="nav-item" onclick="goTo('treino')">
+    <span class="nav-icon">💪</span> Treino
+  </button>
+
+  <div class="nav-section">Listas</div>
+  <button class="nav-item" onclick="goTo('mercado')">
+    <span class="nav-icon">🛒</span> Mercado
+  </button>
+  <button class="nav-item" onclick="goTo('autocuidado')">
+    <span class="nav-icon">🧴</span> Auto-cuidado
+  </button>
+
+  <div class="nav-section">Referência</div>
+  <button class="nav-item" onclick="goTo('informacoes')">
+    <span class="nav-icon">📌</span> Informações
+  </button>
+
+  <div class="sidebar-footer">
+    <div>Sincronizado com</div>
+    <a class="notion-link" href="https://www.notion.so" target="_blank">↗ Notion</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <div class="home-date" id="home-date"></div>
+    <div class="home-greeting" id="home-greeting"></div>
+
+    <!-- CALENDÁRIO COMPACTO -->
+    <div class="card" style="margin-bottom:1.5rem;max-width:520px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+        <div style="font-family:'DM Serif Display',serif;font-size:15px" id="home-cal-title"></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm" style="background:var(--accent-light);color:var(--accent);border:none" onclick="homeChangeMonth(-1)">&#8249;</button>
+          <button class="btn btn-sm" style="background:var(--accent-light);color:var(--accent);border:none" onclick="homeChangeMonth(1)">&#8250;</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:2px">
+        <div style="text-align:center;font-size:10px;color:var(--muted);padding:2px">D</div>
+        <div style="text-align:center;font-size:10px;color:var(--muted);padding:2px">S</div>
+        <div style="text-align:center;font-size:10px;color:var(--muted);padding:2px">T</div>
+        <div style="text-align:center;font-size:10px;color:var(--muted);padding:2px">Q</div>
+        <div style="text-align:center;font-size:10px;color:var(--muted);padding:2px">Q</div>
+        <div style="text-align:center;font-size:10px;color:var(--muted);padding:2px">S</div>
+        <div style="text-align:center;font-size:10px;color:var(--muted);padding:2px">S</div>
+      </div>
+      <div id="home-cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px"></div>
+    </div>
+
+    <div class="home-cards">
+      <div class="home-card" onclick="goTo('tarefas')">
+        <div class="home-card-icon">✅</div>
+        <div class="home-card-title">Tarefas</div>
+        <div class="home-card-count" id="home-tasks-count"></div>
+      </div>
+      <div class="home-card" onclick="goTo('receitas')">
+        <div class="home-card-icon">🥗</div>
+        <div class="home-card-title">Receitas</div>
+        <div class="home-card-count">5 receitas salvas</div>
+      </div>
+      <div class="home-card" onclick="goTo('treino')">
+        <div class="home-card-icon">💪</div>
+        <div class="home-card-title">Treino</div>
+        <div class="home-card-count">Treino A, B, C + Cardio</div>
+      </div>
+      <div class="home-card" onclick="goTo('mercado')">
+        <div class="home-card-icon">🛒</div>
+        <div class="home-card-title">Mercado</div>
+        <div class="home-card-count" id="home-mercado-count"></div>
+      </div>
+      <div class="home-card" onclick="goTo('autocuidado')">
+        <div class="home-card-icon">🧴</div>
+        <div class="home-card-title">Auto-cuidado</div>
+        <div class="home-card-count" id="home-autocuidado-count"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALENDÁRIO -->
+  <div id="page-calendario" class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title" id="cal-title-main"></div>
+        <div class="page-subtitle">Clique em um dia para adicionar eventos</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="changeMonth(-1)">‹</button>
+        <button class="btn btn-primary btn-sm" onclick="changeMonth(1)">›</button>
+      </div>
+    </div>
+    <div class="cal-grid-header">
+      <div class="cal-weekday">Dom</div><div class="cal-weekday">Seg</div>
+      <div class="cal-weekday">Ter</div><div class="cal-weekday">Qua</div>
+      <div class="cal-weekday">Qui</div><div class="cal-weekday">Sex</div>
+      <div class="cal-weekday">Sáb</div>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+
+  <!-- RECEITAS -->
+  <div id="page-receitas" class="page">
+    <div id="receitas-list-view">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Receitas</div>
+          <div class="page-subtitle">Plano alimentar para ganho de massa</div>
+        </div>
+      </div>
+      <div class="recipe-grid" id="recipe-grid"></div>
+    </div>
+    <div id="receitas-detail-view" class="recipe-detail"></div>
+  </div>
+
+  <!-- TREINO -->
+  <div id="page-treino" class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Treino</div>
+        <div class="page-subtitle">ABC + Cardio — Iniciante | 52kg | 1,75m</div>
+      </div>
+    </div>
+    <div class="treino-tabs" id="treino-tabs"></div>
+    <div id="treino-content"></div>
+  </div>
+
+  <!-- TAREFAS -->
+  <div id="page-tarefas" class="page">
+    <div class="page-header">
+      <div class="page-title">Tarefas</div>
+    </div>
+    <div class="tarefas-tabs">
+      <button class="tarefas-tab active" onclick="switchTarefasTab('pessoal', this)">Vida Pessoal</button>
+    </div>
+    <div class="list-input-row">
+      <input class="list-input" id="tarefa-input" placeholder="Nova tarefa..." onkeydown="if(event.key==='Enter')addTarefa()">
+      <button class="btn btn-primary" onclick="addTarefa()">+ Adicionar</button>
+    </div>
+    <div class="list-items" id="tarefas-list"></div>
+  </div>
+
+  <!-- MERCADO -->
+  <div id="page-mercado" class="page">
+    <div class="page-header">
+      <div class="page-title">Mercado</div>
+    </div>
+    <div class="list-input-row">
+      <input class="list-input" id="mercado-input" placeholder="Novo item..." onkeydown="if(event.key==='Enter')addMercado()">
+      <button class="btn btn-primary" onclick="addMercado()">+ Adicionar</button>
+    </div>
+    <div class="list-items" id="mercado-list"></div>
+  </div>
+
+  <!-- AUTO-CUIDADO -->
+  <div id="page-autocuidado" class="page">
+    <div class="page-header">
+      <div class="page-title">Auto-cuidado</div>
+    </div>
+    <div class="list-input-row">
+      <input class="list-input" id="autocuidado-input" placeholder="Novo item..." onkeydown="if(event.key==='Enter')addAutocuidado()">
+      <button class="btn btn-primary" onclick="addAutocuidado()">+ Adicionar</button>
+    </div>
+    <div class="list-items" id="autocuidado-list"></div>
+  </div>
+
+  <!-- INFORMAÇÕES -->
+  <div id="page-informacoes" class="page">
+    <div class="page-header">
+      <div class="page-title">Informações</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Sobre você</div>
+      <div class="ingredient-list" style="list-style:none">
+        <ul class="ingredient-list">
+          <li>Altura: 1,75m</li>
+          <li>Peso: 52kg</li>
+          <li>Objetivo: Ganho de massa + condicionamento + postura</li>
+          <li>Nível na academia: Iniciante</li>
+          <li>Preferência: Máquinas</li>
+          <li>Localização: Zona oeste de São Paulo</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Anotações</div>
+      <ul class="ingredient-list">
+        <li>Plano alimentar focado em ganho de massa e qualidade de vida</li>
+        <li>Assina Claude Pro a partir do dia 24</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav">
+  <button class="mobile-nav-item active" onclick="goTo('home')"><span class="mobile-nav-icon">🏠</span>Início</button>
+  <button class="mobile-nav-item" onclick="goTo('calendario')"><span class="mobile-nav-icon">📅</span>Agenda</button>
+  <button class="mobile-nav-item" onclick="goTo('receitas')"><span class="mobile-nav-icon">🥗</span>Receitas</button>
+  <button class="mobile-nav-item" onclick="goTo('treino')"><span class="mobile-nav-icon">💪</span>Treino</button>
+  <button class="mobile-nav-item" onclick="goTo('tarefas')"><span class="mobile-nav-icon">✅</span>Tarefas</button>
+</nav>
+
+<!-- MODAL CALENDÁRIO -->
+<div id="cal-modal" style="display:none">
+  <div class="modal-bg" onclick="closeCalModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 id="cal-modal-title"></h3>
+      <div class="modal-event-list" id="cal-modal-events"></div>
+      <input type="text" id="cal-event-text" placeholder="Novo evento...">
+      <select id="cal-event-type">
+        <option value="outro">Compromisso</option>
+        <option value="treino">Treino</option>
+        <option value="cardio">Cardio</option>
+        <option value="tarefa">Tarefa</option>
+      </select>
+      <div class="modal-btns">
+        <button class="btn" onclick="closeCalModal()">Fechar</button>
+        <button class="btn btn-primary" onclick="addCalEvent()">+ Adicionar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const DIAS_SEMANA = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+
+let calYear = 2026, calMonth = 4;
+let calEvents = {
+  '2026-4-18': [{ text: 'Devolver computador 9h30', type: 'tarefa' }],
+  '2026-4-20': [{ text: 'Dentista 10h', type: 'outro' }]
+};
+let calSelectedDay = null;
+
+let tarefas = [
+  { text: 'IRPF', done: false },
+  { text: 'FGTS', done: false },
+  { text: 'SAE', done: false },
+  { text: 'Bradesco', done: false }
+];
+
+let mercado = [];
+let autocuidado = [];
+
+const receitas = [
+  {
+    nome: 'Patê de frango',
+    porcao: '200g — rende ~20 porções',
+    kcal: 220, prot: 28, carbo: 12, gord: 6, fibra: 3, acucar: 3, sodio: 520,
+    ingredientes: [
+      { grupo: 'Cozimento do frango', itens: ['3kg de frango','2 colheres de sopa de sal','1 colher de sopa de alho picado','2 colheres de sopa de chimichurri','Água até cobrir o frango'] },
+      { grupo: 'Patê', itens: ['Frango desfiado','2 cenouras médias raladas','2 xícaras de cebolinha picada','2 latas de milho','800g de requeijão light'] }
+    ]
+  },
+  {
+    nome: 'Big Mac fit',
+    porcao: 'Por wrap — rende 7 wraps',
+    kcal: 307, prot: 34.5, carbo: 21, gord: 9.8, fibra: 2, acucar: 2, sodio: 480,
+    ingredientes: [
+      { grupo: 'Ingredientes', itens: ['Rap10 Fit','840g de patinho moído (120g cada)','Alface a gosto','1 fatia de queijo light','Molho caseiro'] },
+      { grupo: 'Molho', itens: ['1 col. chá de mostarda','1 col. chá de ketchup','Meio copinho de iogurte desnatado','Sal e temperos a gosto','1 col. chá de queijo ralado','Opcional: pepino agridoce'] }
+    ]
+  },
+  {
+    nome: 'Cheesecake iogurte grego',
+    porcao: '1 tigela',
+    kcal: 287, prot: 24, carbo: 26, gord: 9, fibra: 1, acucar: 5, sodio: 120,
+    ingredientes: [
+      { grupo: 'Ingredientes', itens: ['150g de iogurte grego','30g de creme de ricota light','1 col. sobremesa de gelatina zero de morango','7 biscoitos maltados mergulhados no leite','Leite em pó polvilhado por cima'] }
+    ]
+  },
+  {
+    nome: 'Bolo de cenoura',
+    porcao: '200g massa + 60g cobertura',
+    kcal: 462, prot: 24, carbo: 41, gord: 19, fibra: 5, acucar: 4, sodio: 180,
+    ingredientes: [
+      { grupo: 'Massa', itens: ['300g de cenoura ralada','3 ovos','30g de azeite/manteiga/margarina','100ml de leite desnatado','30g de xilitol granulado','40g de leite em pó desnatado ou whey','120g de farinha ou farelo de aveia','1 col. sopa de fermento químico'] },
+      { grupo: 'Cobertura', itens: ['100g de chocolate 70% derretido','180g de iogurte grego zero'] }
+    ],
+    obs: 'Assar por 22 min a 180°C. Massa rende 769g, cobertura 290g.'
+  },
+  {
+    nome: 'Lanche de patê de frango',
+    porcao: '1 lanche',
+    kcal: 490, prot: 33, carbo: 48, gord: 8, fibra: 3, acucar: 4, sodio: 700,
+    ingredientes: [
+      { grupo: 'Ingredientes', itens: ['2 fatias de pão de forma Artesano','200g de patê de frango','Rúcula a gosto'] }
+    ],
+    obs: 'Versão integral: ~480 kcal, 34g prot, 44g carbo, 8g gord, 6g fibra.'
+  }
+];
+
+const treinos = [
+  {
+    nome: 'Treino A', sub: 'Peito, Ombro e Tríceps', kcal: '200-250',
+    exercicios: [
+      { ex: 'Supino reto na máquina', tipo: 'Máquina', series: 3, reps: '10-12', peso: '20kg' },
+      { ex: 'Crucifixo (peck deck)', tipo: 'Máquina', series: 3, reps: '12', peso: '15kg' },
+      { ex: 'Desenvolvimento na máquina', tipo: 'Máquina', series: 3, reps: '10-12', peso: '15kg' },
+      { ex: 'Elevação lateral na máquina', tipo: 'Máquina', series: 3, reps: '12-15', peso: '8kg' },
+      { ex: 'Tríceps corda na polia', tipo: 'Máquina', series: 3, reps: '12', peso: '15kg' },
+      { ex: 'Tríceps barra reta na polia', tipo: 'Máquina', series: 3, reps: '12', peso: '15kg' }
+    ]
+  },
+  {
+    nome: 'Treino B', sub: 'Costas e Bíceps — postura', kcal: '220-270',
+    exercicios: [
+      { ex: 'Remada na máquina (assento)', tipo: 'Máquina', series: 3, reps: '10-12', peso: '20kg' },
+      { ex: 'Puxada frontal na polia', tipo: 'Máquina', series: 3, reps: '10-12', peso: '25kg' },
+      { ex: 'Remada unilateral na polia', tipo: 'Máquina', series: 3, reps: '10-12', peso: '12kg' },
+      { ex: 'Facepull na polia', tipo: 'Máquina', series: 3, reps: '15', peso: '12kg' },
+      { ex: 'Rosca direta na polia', tipo: 'Máquina', series: 3, reps: '12', peso: '15kg' },
+      { ex: 'Rosca martelo na polia', tipo: 'Máquina', series: 3, reps: '12', peso: '12kg' }
+    ]
+  },
+  {
+    nome: 'Treino C', sub: 'Pernas e Core — postura', kcal: '280-350',
+    exercicios: [
+      { ex: 'Agachamento no smith', tipo: 'Máquina', series: 3, reps: '10-12', peso: '20kg' },
+      { ex: 'Leg press', tipo: 'Máquina', series: 3, reps: '12', peso: '40kg' },
+      { ex: 'Cadeira extensora', tipo: 'Máquina', series: 3, reps: '12-15', peso: '20kg' },
+      { ex: 'Mesa flexora', tipo: 'Máquina', series: 3, reps: '12', peso: '15kg' },
+      { ex: 'Panturrilha em pé', tipo: 'Máquina', series: 3, reps: '15-20', peso: '20kg' },
+      { ex: 'Prancha abdominal', tipo: 'Peso livre', series: 3, reps: '30-45s', peso: '—' },
+      { ex: 'Hiperextensão lombar', tipo: 'Máquina', series: 3, reps: '15', peso: 'Corporal' }
+    ]
+  },
+  {
+    nome: 'Treino D', sub: 'Ombro e Core / Pilates', kcal: '150-230',
+    exercicios: [
+      { ex: 'Desenvolvimento na máquina', tipo: 'Máquina', series: 3, reps: '10-12', peso: '15kg' },
+      { ex: 'Elevação frontal na polia', tipo: 'Máquina', series: 3, reps: '12', peso: '8kg' },
+      { ex: 'Elevação lateral na máquina', tipo: 'Máquina', series: 3, reps: '12-15', peso: '8kg' },
+      { ex: 'Facepull na polia', tipo: 'Máquina', series: 3, reps: '15', peso: '12kg' },
+      { ex: 'Abdominal na máquina', tipo: 'Máquina', series: 3, reps: '15', peso: '10kg' },
+      { ex: 'Prancha lateral', tipo: 'Peso livre', series: 3, reps: '30s', peso: '—' },
+      { ex: 'Bird-dog', tipo: 'Peso livre', series: 3, reps: '10 cada', peso: '—' }
+    ]
+  },
+  {
+    nome: 'Cardio', sub: '1x por semana', kcal: '180-320',
+    exercicios: [
+      { ex: 'Esteira ritmo moderado', tipo: '—', series: 1, reps: '30-40 min', peso: '~200-260 kcal' },
+      { ex: 'Esteira intervalado', tipo: '—', series: 1, reps: '30 min', peso: '~250-300 kcal' },
+      { ex: 'Corrida ao ar livre', tipo: '—', series: 1, reps: '20-30 min', peso: '~180-240 kcal' },
+      { ex: 'Caminhada acelerada', tipo: '—', series: 1, reps: '45-60 min', peso: '~180-230 kcal' },
+      { ex: 'Natação', tipo: '—', series: 1, reps: '30-40 min', peso: '~250-320 kcal' }
+    ]
+  }
+];
+
+let currentTreinoTab = 0;
+
+// ─── NAVIGATION ────────────────────────────────────
+function goTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.mobile-nav-item').forEach(n => n.classList.remove('active'));
+
+  document.getElementById('page-' + page).classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + page + "'")) n.classList.add('active');
+  });
+  document.querySelectorAll('.mobile-nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + page + "'")) n.classList.add('active');
+  });
+
+  if (page === 'treino') renderTreino();
+  if (page === 'calendario') renderCal();
+  if (page === 'receitas') renderReceitas();
+  if (page === 'tarefas') renderTarefas();
+  if (page === 'mercado') renderList('mercado');
+  if (page === 'autocuidado') renderList('autocuidado');
+  if (page === 'home') updateHome();
+}
+
+// ─── HOME ───────────────────────────────────────────
+function updateHome() {
+  const d = new Date();
+  const hora = d.getHours();
+  let greeting = hora < 12 ? 'Bom dia.' : hora < 18 ? 'Boa tarde.' : 'Boa noite.';
+  document.getElementById('home-greeting').textContent = greeting;
+  document.getElementById('home-date').textContent = DIAS_SEMANA[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()].toLowerCase() + ' de ' + d.getFullYear();
+
+  const pendentes = tarefas.filter(t => !t.done).length;
+  document.getElementById('home-tasks-count').textContent = pendentes + ' pendente' + (pendentes !== 1 ? 's' : '');
+  document.getElementById('home-mercado-count').textContent = mercado.length + ' item' + (mercado.length !== 1 ? 'ns' : '');
+  document.getElementById('home-autocuidado-count').textContent = autocuidado.length + ' item' + (autocuidado.length !== 1 ? 'ns' : '');
+
+  const today = new Date();
+  const futureEvents = [];
+  Object.keys(calEvents).forEach(k => {
+    const parts = k.split('-');
+    const ed = new Date(parseInt(parts[0]), parseInt(parts[1]), parseInt(parts[2]));
+    if (ed >= today) calEvents[k].forEach(ev => futureEvents.push({ date: ed, text: ev.text }));
+  });
+  futureEvents.sort((a,b) => a.date - b.date);
+  document.getElementById('home-next-event').textContent = futureEvents.length > 0 ? futureEvents[0].text : 'Sem eventos próximos';
+}
+
+// ─── CALENDÁRIO ─────────────────────────────────────
+function calKey(y, m, d) { return y + '-' + m + '-' + d; }
+
+function renderCal() {
+  document.getElementById('cal-title-main').textContent = MESES[calMonth] + ' ' + calYear;
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const today = new Date();
+
+  for (let i = 0; i < firstDay; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day empty';
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day';
+    const isToday = today.getFullYear() === calYear && today.getMonth() === calMonth && today.getDate() === d;
+    if (isToday) cell.classList.add('today');
+
+    const num = document.createElement('div');
+    num.className = 'cal-day-num';
+    num.textContent = d;
+    cell.appendChild(num);
+
+    const k = calKey(calYear, calMonth, d);
+    if (calEvents[k] && calEvents[k].length) {
+      const evDiv = document.createElement('div');
+      evDiv.className = 'cal-events';
+      calEvents[k].slice(0, 2).forEach(ev => {
+        const dot = document.createElement('div');
+        dot.className = 'cal-event ' + ev.type;
+        dot.textContent = ev.text;
+        evDiv.appendChild(dot);
+      });
+      cell.appendChild(evDiv);
+    }
+
+    cell.addEventListener('click', () => openCalModal(d));
+    grid.appendChild(cell);
+  }
+}
+
+function changeMonth(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCal();
+}
+
+function openCalModal(d) {
+  calSelectedDay = d;
+  document.getElementById('cal-modal-title').textContent = d + ' de ' + MESES[calMonth];
+  renderCalModalEvents();
+  document.getElementById('cal-event-text').value = '';
+  document.getElementById('cal-modal').style.display = 'block';
+}
+
+function renderCalModalEvents() {
+  const k = calKey(calYear, calMonth, calSelectedDay);
+  const list = document.getElementById('cal-modal-events');
+  list.innerHTML = '';
+  if (!calEvents[k] || !calEvents[k].length) return;
+  calEvents[k].forEach((ev, i) => {
+    const item = document.createElement('div');
+    item.className = 'modal-event-item';
+    item.innerHTML = '<span>' + ev.text + '</span><button class="del-btn" onclick="removeCalEvent(' + i + ')">✕</button>';
+    list.appendChild(item);
+  });
+}
+
+function removeCalEvent(i) {
+  const k = calKey(calYear, calMonth, calSelectedDay);
+  calEvents[k].splice(i, 1);
+  renderCalModalEvents();
+  renderCal();
+}
+
+function addCalEvent() {
+  const text = document.getElementById('cal-event-text').value.trim();
+  if (!text) return;
+  const type = document.getElementById('cal-event-type').value;
+  const k = calKey(calYear, calMonth, calSelectedDay);
+  if (!calEvents[k]) calEvents[k] = [];
+  calEvents[k].push({ text, type });
+  document.getElementById('cal-event-text').value = '';
+  renderCalModalEvents();
+  renderCal();
+}
+
+function closeCalModal() {
+  document.getElementById('cal-modal').style.display = 'none';
+}
+
+document.getElementById('cal-event-text').addEventListener('keydown', e => {
+  if (e.key === 'Enter') addCalEvent();
+});
+
+// ─── RECEITAS ────────────────────────────────────────
+function renderReceitas() {
+  const grid = document.getElementById('recipe-grid');
+  grid.innerHTML = '';
+  receitas.forEach((r, i) => {
+    const card = document.createElement('div');
+    card.className = 'recipe-card';
+    card.innerHTML = `
+      <div class="recipe-name">${r.nome}</div>
+      <div class="recipe-portion">${r.porcao}</div>
+      <div class="recipe-macros">
+        <span class="macro-tag">${r.kcal} kcal</span>
+        <span class="macro-tag">${r.prot}g prot</span>
+        <span class="macro-tag">${r.carbo}g carbo</span>
+        <span class="macro-tag">${r.gord}g gord</span>
+      </div>
+    `;
+    card.addEventListener('click', () => showRecipeDetail(i));
+    grid.appendChild(card);
+  });
+}
+
+function showRecipeDetail(i) {
+  const r = receitas[i];
+  document.getElementById('receitas-list-view').style.display = 'none';
+  const detail = document.getElementById('receitas-detail-view');
+  detail.classList.add('active');
+
+  let ingredHTML = '';
+  r.ingredientes.forEach(grupo => {
+    ingredHTML += `<div class="section-label">${grupo.grupo}</div><ul class="ingredient-list">`;
+    grupo.itens.forEach(it => { ingredHTML += `<li>${it}</li>`; });
+    ingredHTML += '</ul>';
+  });
+
+  if (r.obs) ingredHTML += `<div class="section-label">Observação</div><p style="font-size:13px;color:var(--muted)">${r.obs}</p>`;
+
+  detail.innerHTML = `
+    <button class="back-btn" onclick="backToReceitas()">← Voltar</button>
+    <div class="page-title" style="margin-bottom:4px">${r.nome}</div>
+    <div class="page-subtitle" style="margin-bottom:1.5rem">${r.porcao}</div>
+    <div class="card" style="margin-bottom:1rem">
+      <div class="section-label">Informações nutricionais</div>
+      <div class="macro-grid">
+        <div class="macro-box"><div class="val">${r.kcal}</div><div class="lbl">kcal</div></div>
+        <div class="macro-box"><div class="val">${r.prot}g</div><div class="lbl">proteína</div></div>
+        <div class="macro-box"><div class="val">${r.carbo}g</div><div class="lbl">carbo</div></div>
+        <div class="macro-box"><div class="val">${r.gord}g</div><div class="lbl">gordura</div></div>
+        <div class="macro-box"><div class="val">${r.fibra}g</div><div class="lbl">fibras</div></div>
+        <div class="macro-box"><div class="val">${r.acucar}g</div><div class="lbl">açúcar</div></div>
+        <div class="macro-box"><div class="val">${r.sodio}mg</div><div class="lbl">sódio</div></div>
+      </div>
+    </div>
+    <div class="card">${ingredHTML}</div>
+  `;
+}
+
+function backToReceitas() {
+  document.getElementById('receitas-list-view').style.display = '';
+  document.getElementById('receitas-detail-view').classList.remove('active');
+  document.getElementById('receitas-detail-view').innerHTML = '';
+}
+
+// ─── TREINO ──────────────────────────────────────────
+function renderTreino() {
+  const tabs = document.getElementById('treino-tabs');
+  tabs.innerHTML = '';
+  treinos.forEach((t, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'treino-tab' + (i === currentTreinoTab ? ' active' : '');
+    btn.textContent = t.nome;
+    btn.onclick = () => { currentTreinoTab = i; renderTreinoContent(); document.querySelectorAll('.treino-tab').forEach((b,j) => b.classList.toggle('active', j===i)); };
+    tabs.appendChild(btn);
+  });
+  renderTreinoContent();
+}
+
+function renderTreinoContent() {
+  const t = treinos[currentTreinoTab];
+  const content = document.getElementById('treino-content');
+  content.innerHTML = `
+    <div style="margin-bottom:1rem">
+      <div style="font-size:16px;font-weight:500;color:var(--text)">${t.sub}</div>
+      <div class="kcal-badge" style="margin-top:8px">🔥 ~${t.kcal} kcal gastas</div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="exercise-table">
+        <thead>
+          <tr>
+            <th>Exercício</th>
+            <th>Tipo</th>
+            <th>Séries</th>
+            <th>Reps</th>
+            <th>Peso</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${t.exercicios.map(e => `
+            <tr>
+              <td>${e.ex}</td>
+              <td><span class="badge ${e.tipo === 'Máquina' ? 'maquina' : e.tipo === 'Peso livre' ? 'livre' : ''}">${e.tipo}</span></td>
+              <td>${e.series}</td>
+              <td>${e.reps}</td>
+              <td>${e.peso}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// ─── LISTAS ──────────────────────────────────────────
+function renderTarefas() {
+  const list = document.getElementById('tarefas-list');
+  list.innerHTML = '';
+  tarefas.forEach((t, i) => {
+    list.appendChild(createListItem(t.text, t.done,
+      () => { tarefas[i].done = !tarefas[i].done; renderTarefas(); updateHome(); },
+      () => { tarefas.splice(i, 1); renderTarefas(); updateHome(); }
+    ));
+  });
+}
+
+function addTarefa() {
+  const input = document.getElementById('tarefa-input');
+  const text = input.value.trim();
+  if (!text) return;
+  tarefas.push({ text, done: false });
+  input.value = '';
+  renderTarefas();
+  updateHome();
+}
+
+function switchTarefasTab(tab, el) {
+  document.querySelectorAll('.tarefas-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function renderList(key) {
+  const arr = key === 'mercado' ? mercado : autocuidado;
+  const list = document.getElementById(key + '-list');
+  list.innerHTML = '';
+  arr.forEach((item, i) => {
+    list.appendChild(createListItem(item.text, item.done,
+      () => { arr[i].done = !arr[i].done; renderList(key); updateHome(); },
+      () => { arr.splice(i, 1); renderList(key); updateHome(); }
+    ));
+  });
+}
+
+function addMercado() {
+  const input = document.getElementById('mercado-input');
+  const text = input.value.trim();
+  if (!text) return;
+  mercado.push({ text, done: false });
+  input.value = '';
+  renderList('mercado');
+  updateHome();
+}
+
+function addAutocuidado() {
+  const input = document.getElementById('autocuidado-input');
+  const text = input.value.trim();
+  if (!text) return;
+  autocuidado.push({ text, done: false });
+  input.value = '';
+  renderList('autocuidado');
+}
+
+function createListItem(text, done, onToggle, onDelete) {
+  const item = document.createElement('div');
+  item.className = 'list-item' + (done ? ' done' : '');
+
+  const checkbox = document.createElement('div');
+  checkbox.className = 'list-checkbox' + (done ? ' checked' : '');
+  checkbox.textContent = done ? '✓' : '';
+  checkbox.onclick = onToggle;
+
+  const label = document.createElement('div');
+  label.className = 'list-item-text';
+  label.textContent = text;
+
+  const del = document.createElement('button');
+  del.className = 'del-btn';
+  del.textContent = '✕';
+  del.onclick = onDelete;
+
+  item.appendChild(checkbox);
+  item.appendChild(label);
+  item.appendChild(del);
+  return item;
+}
+
+// ─── HOME CALENDÁRIO COMPACTO ────────────────────────
+let homeCalYear = 2026, homeCalMonth = 4;
+
+function renderHomeCal() {
+  const titleEl = document.getElementById('home-cal-title');
+  if (!titleEl) return;
+  titleEl.textContent = MESES[homeCalMonth] + ' ' + homeCalYear;
+  const grid = document.getElementById('home-cal-grid');
+  grid.innerHTML = '';
+  const firstDay = new Date(homeCalYear, homeCalMonth, 1).getDay();
+  const daysInMonth = new Date(homeCalYear, homeCalMonth + 1, 0).getDate();
+  const today = new Date();
+
+  for (let i = 0; i < firstDay; i++) {
+    const el = document.createElement('div');
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cell = document.createElement('div');
+    const isToday = today.getFullYear() === homeCalYear && today.getMonth() === homeCalMonth && today.getDate() === d;
+    const k = calKey(homeCalYear, homeCalMonth, d);
+    const hasEvent = calEvents[k] && calEvents[k].length > 0;
+
+    cell.style.cssText = [
+      'text-align:center',
+      'font-size:11px',
+      'padding:4px 2px',
+      'border-radius:5px',
+      'cursor:pointer',
+      'position:relative',
+      'color:' + (isToday ? 'var(--accent)' : 'var(--text)'),
+      'font-weight:' + (isToday ? '600' : '400'),
+      'background:' + (isToday ? 'var(--accent-light)' : 'transparent'),
+      'border:1px solid ' + (isToday ? 'var(--accent)' : 'transparent')
+    ].join(';');
+
+    cell.textContent = d;
+
+    if (hasEvent) {
+      const dot = document.createElement('div');
+      dot.style.cssText = 'width:4px;height:4px;border-radius:50%;background:var(--accent);margin:1px auto 0;';
+      cell.appendChild(dot);
+    }
+
+    cell.addEventListener('click', () => {
+      calYear = homeCalYear;
+      calMonth = homeCalMonth;
+      goTo("calendario");
+      setTimeout(() => openCalModal(d), 100);
+    });
+
+    grid.appendChild(cell);
+  }
+}
+
+function homeChangeMonth(dir) {
+  homeCalMonth += dir;
+  if (homeCalMonth > 11) { homeCalMonth = 0; homeCalYear++; }
+  if (homeCalMonth < 0) { homeCalMonth = 11; homeCalYear--; }
+  renderHomeCal();
+}
+
+// ─── INIT ────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", function() {
+  updateHome();
+  renderCal();
+  renderHomeCal();
+});
+</script>
+</body>
+</html>
